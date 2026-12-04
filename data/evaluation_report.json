@@ -1,0 +1,514 @@
+{
+  "dataset_version": "text-scenes-v1",
+  "dataset_sha256": "40bb4e714fe2daf1a55485dfd16281ec24f1793749a7e1cf9f06fec4cb5e8167",
+  "generated_at": "2026-12-04T16:37:20.386743+00:00",
+  "case_count": 20,
+  "provider": "Groq",
+  "model": "openai/gpt-oss-20b",
+  "fallback_used": true,
+  "baseline": {
+    "true_positives": 12,
+    "false_positives": 1,
+    "false_negatives": 7,
+    "object_precision": 0.9230769230769231,
+    "object_recall": 0.631578947368421,
+    "object_f1": 0.7499999999999999,
+    "exact_frames": 8,
+    "total_frames": 20,
+    "exact_frame_accuracy": 0.4,
+    "batch_seconds": 0.0015788000309839845
+  },
+  "ai": {
+    "true_positives": 19,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "object_precision": 1.0,
+    "object_recall": 1.0,
+    "object_f1": 1.0,
+    "exact_frames": 20,
+    "total_frames": 20,
+    "exact_frame_accuracy": 1.0,
+    "batch_seconds": 3.7982303999597207
+  },
+  "method": "Object metrics are micro scores over (frame ID, type). Exact frame accuracy also checks colour and activity. One AI batch request; latency includes network and any fallback. No labels were sent to the model.",
+  "limitation": "Small synthetic set with labels authored during AI-assisted development and matching the prompt definitions; no independent annotation or held-out split. This is not real video or evidence of production accuracy or alert precision.",
+  "cases": [
+    {
+      "frame_id": "E01",
+      "description": "A blue truck enters the main gate.",
+      "expected": [
+        {
+          "object_type": "truck",
+          "color": "blue",
+          "activity": "entering"
+        }
+      ],
+      "baseline": [
+        {
+          "object_type": "truck",
+          "color": "blue",
+          "activity": "entering"
+        }
+      ],
+      "ai": [
+        {
+          "object_type": "truck",
+          "color": "blue",
+          "activity": "entering"
+        }
+      ],
+      "baseline_exact": true,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E02",
+      "description": "A red car is parked in the lot.",
+      "expected": [
+        {
+          "object_type": "car",
+          "color": "red",
+          "activity": "parked"
+        }
+      ],
+      "baseline": [
+        {
+          "object_type": "car",
+          "color": "red",
+          "activity": "parked"
+        }
+      ],
+      "ai": [
+        {
+          "object_type": "car",
+          "color": "red",
+          "activity": "parked"
+        }
+      ],
+      "baseline_exact": true,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E03",
+      "description": "A person stands at the gate.",
+      "expected": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "remaining"
+        }
+      ],
+      "baseline": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "remaining"
+        }
+      ],
+      "ai": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "remaining"
+        }
+      ],
+      "baseline_exact": true,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E04",
+      "description": "The same person remains outside the gate.",
+      "expected": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "remaining"
+        }
+      ],
+      "baseline": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "remaining"
+        }
+      ],
+      "ai": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "remaining"
+        }
+      ],
+      "baseline_exact": true,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E05",
+      "description": "No person is present at the gate.",
+      "expected": [],
+      "baseline": [],
+      "ai": [],
+      "baseline_exact": true,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E06",
+      "description": "The truck is not present, but a person stands by the entrance.",
+      "expected": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "remaining"
+        }
+      ],
+      "baseline": [],
+      "ai": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "remaining"
+        }
+      ],
+      "baseline_exact": false,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E07",
+      "description": "No people are visible, but a white car is parked in the lot.",
+      "expected": [
+        {
+          "object_type": "car",
+          "color": "white",
+          "activity": "parked"
+        }
+      ],
+      "baseline": [],
+      "ai": [
+        {
+          "object_type": "car",
+          "color": "white",
+          "activity": "parked"
+        }
+      ],
+      "baseline_exact": false,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E08",
+      "description": "A pedestrian is waiting beside the entrance.",
+      "expected": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "remaining"
+        }
+      ],
+      "baseline": [],
+      "ai": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "remaining"
+        }
+      ],
+      "baseline_exact": false,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E09",
+      "description": "Someone is lingering outside the gate.",
+      "expected": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "remaining"
+        }
+      ],
+      "baseline": [],
+      "ai": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "remaining"
+        }
+      ],
+      "baseline_exact": false,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E10",
+      "description": "A delivery lorry drives into the property.",
+      "expected": [
+        {
+          "object_type": "truck",
+          "color": null,
+          "activity": "entering"
+        }
+      ],
+      "baseline": [],
+      "ai": [
+        {
+          "object_type": "truck",
+          "color": null,
+          "activity": "entering"
+        }
+      ],
+      "baseline_exact": false,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E11",
+      "description": "An automobile is leaving the parking lot.",
+      "expected": [
+        {
+          "object_type": "car",
+          "color": null,
+          "activity": "leaving"
+        }
+      ],
+      "baseline": [],
+      "ai": [
+        {
+          "object_type": "car",
+          "color": null,
+          "activity": "leaving"
+        }
+      ],
+      "baseline_exact": false,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E12",
+      "description": "A blue truck is parked while a person enters the gate.",
+      "expected": [
+        {
+          "object_type": "truck",
+          "color": "blue",
+          "activity": "parked"
+        },
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "entering"
+        }
+      ],
+      "baseline": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "entering"
+        },
+        {
+          "object_type": "truck",
+          "color": "blue",
+          "activity": "entering"
+        }
+      ],
+      "ai": [
+        {
+          "object_type": "truck",
+          "color": "blue",
+          "activity": "parked"
+        },
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "entering"
+        }
+      ],
+      "baseline_exact": false,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E13",
+      "description": "A car leaves the lot while a person remains by the gate.",
+      "expected": [
+        {
+          "object_type": "car",
+          "color": null,
+          "activity": "leaving"
+        },
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "remaining"
+        }
+      ],
+      "baseline": [
+        {
+          "object_type": "car",
+          "color": null,
+          "activity": "leaving"
+        },
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "leaving"
+        }
+      ],
+      "ai": [
+        {
+          "object_type": "car",
+          "color": null,
+          "activity": "leaving"
+        },
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "remaining"
+        }
+      ],
+      "baseline_exact": false,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E14",
+      "description": "The loading bay and yard are empty.",
+      "expected": [],
+      "baseline": [],
+      "ai": [],
+      "baseline_exact": true,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E15",
+      "description": "A billboard shows a picture of a blue truck; the actual yard is empty.",
+      "expected": [],
+      "baseline": [
+        {
+          "object_type": "truck",
+          "color": "blue",
+          "activity": "observed"
+        }
+      ],
+      "ai": [],
+      "baseline_exact": false,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E16",
+      "description": "A shadow resembles a person, but no person is actually present.",
+      "expected": [],
+      "baseline": [],
+      "ai": [],
+      "baseline_exact": true,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E17",
+      "description": "A blue car and a red car are parked in the lot.",
+      "expected": [
+        {
+          "object_type": "car",
+          "color": null,
+          "activity": "parked"
+        }
+      ],
+      "baseline": [
+        {
+          "object_type": "car",
+          "color": "blue",
+          "activity": "parked"
+        }
+      ],
+      "ai": [
+        {
+          "object_type": "car",
+          "color": null,
+          "activity": "parked"
+        }
+      ],
+      "baseline_exact": false,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E18",
+      "description": "A person exits the restricted storage area.",
+      "expected": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "leaving"
+        }
+      ],
+      "baseline": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "leaving"
+        }
+      ],
+      "ai": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "leaving"
+        }
+      ],
+      "baseline_exact": true,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E19",
+      "description": "A person is waiting next to a parked truck.",
+      "expected": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "remaining"
+        },
+        {
+          "object_type": "truck",
+          "color": null,
+          "activity": "parked"
+        }
+      ],
+      "baseline": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "parked"
+        },
+        {
+          "object_type": "truck",
+          "color": null,
+          "activity": "parked"
+        }
+      ],
+      "ai": [
+        {
+          "object_type": "person",
+          "color": null,
+          "activity": "remaining"
+        },
+        {
+          "object_type": "truck",
+          "color": null,
+          "activity": "parked"
+        }
+      ],
+      "baseline_exact": false,
+      "ai_exact": true
+    },
+    {
+      "frame_id": "E20",
+      "description": "A red pickup enters through the gate.",
+      "expected": [
+        {
+          "object_type": "truck",
+          "color": "red",
+          "activity": "entering"
+        }
+      ],
+      "baseline": [],
+      "ai": [
+        {
+          "object_type": "truck",
+          "color": "red",
+          "activity": "entering"
+        }
+      ],
+      "baseline_exact": false,
+      "ai_exact": true
+    }
+  ]
+}

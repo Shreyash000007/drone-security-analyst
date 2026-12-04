@@ -46,7 +46,7 @@ def extract_objects(frame):
     return results
 
 
-def analyse_patrol(patrol):
+def analyse_patrol(patrol, extractor=None):
     frames = patrol["frames"]
     seen = set()
     for frame in frames:
@@ -76,7 +76,7 @@ def analyse_patrol(patrol):
     for frame in frames:
         stamp = datetime.fromisoformat(frame["timestamp"]).astimezone(IST)
         now = stamp.timestamp()
-        objects = extract_objects(frame)
+        objects = extractor(frame) if extractor is not None else extract_objects(frame)
         events.extend(objects)
         people = [o for o in objects if o["object_type"] == "person" and o["activity"] != "leaving"]
         location = frame["location"]
@@ -121,4 +121,4 @@ def analyse_patrol(patrol):
                  f"Drone battery is {battery:g}%, below the configured 20% threshold.",
                  "Ask the operator to check the drone and its return-to-dock procedure.")
         low_battery = battery < LOW_BATTERY_PCT
-    return {"events": events, "alerts": alerts, "rules_version": RULES_VERSION}
+    return {"events": events, "alerts": alerts, "rules_version": RULES_VERSION + ("/ai-extraction-v1" if extractor else "")}

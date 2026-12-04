@@ -94,7 +94,7 @@ class AIClient:
                 value = value.replace(key, "[redacted]")
         return value
 
-    def _request(self, provider, key, system, prompt):
+    def _request(self, provider, key, system, prompt, schema=RESPONSE_SCHEMA):
         if provider.name == "Gemini":
             # Model names are configuration, never arbitrary URLs.
             if not re.fullmatch(r"[A-Za-z0-9._-]+", provider.model):
@@ -103,15 +103,18 @@ class AIClient:
             headers = {"x-goog-api-key": key, "Content-Type": "application/json"}
             body = {"systemInstruction": {"parts": [{"text": system}]},
                     "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                    "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": RESPONSE_SCHEMA, "maxOutputTokens": 2048}}
+                    "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": schema, "maxOutputTokens": 4096}}
         else:
             url = "https://api.groq.com/openai/v1/chat/completions"
             headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
             body = {"model": provider.model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
-                    "response_format": {"type": "json_object"}, "max_completion_tokens": 2048}
+                    "response_format": {"type": "json_object"}, "max_completion_tokens": 4096}
         return self.transport(url, headers=headers, json=body, timeout=(5, 25), allow_redirects=False)
 
     def generate(self, system, prompt, frame_ids):
+        return self.generate_structured(system, prompt, RESPONSE_SCHEMA, lambda text: validate_answer(text, frame_ids))
+
+    def generate_structured(self, system, prompt, schema, validator):
         attempts = []
         for provider in self.providers:
             if not provider.keys:
@@ -127,7 +130,7 @@ class AIClient:
                 if (provider.name, key) in self.bad_keys:
                     continue
                 try:
-                    response = self._request(provider, key, system, prompt)
+                    response = self._request(provider, key, system, prompt, schema)
                 except AIUnavailable:
                     attempts.append(f"{provider.name}: invalid model configuration")
                     break
@@ -171,7 +174,7 @@ class AIClient:
                         if choice.get("finish_reason") not in (None, "stop"):
                             raise InvalidAnswer("incomplete model output")
                         content = choice["message"]["content"]
-                    result = validate_answer(self._redact(content), frame_ids)
+                    result = validator(self._redact(content))
                 except (ValueError, KeyError, IndexError, TypeError, AttributeError, InvalidAnswer):
                     attempts.append(f"{provider.name}: unusable answer or evidence references")
                     break

@@ -1,0 +1,26 @@
+{
+  "version": "text-scenes-v1",
+  "description": "Twenty explicitly labelled synthetic descriptions authored during AI-assisted development. One observation per supported object type; mixed colours become null. This is a development set, not independently annotated or a held-out video benchmark.",
+  "cases": [
+    {"frame_id":"E01","description":"A blue truck enters the main gate.","expected":[{"object_type":"truck","color":"blue","activity":"entering"}]},
+    {"frame_id":"E02","description":"A red car is parked in the lot.","expected":[{"object_type":"car","color":"red","activity":"parked"}]},
+    {"frame_id":"E03","description":"A person stands at the gate.","expected":[{"object_type":"person","color":null,"activity":"remaining"}]},
+    {"frame_id":"E04","description":"The same person remains outside the gate.","expected":[{"object_type":"person","color":null,"activity":"remaining"}]},
+    {"frame_id":"E05","description":"No person is present at the gate.","expected":[]},
+    {"frame_id":"E06","description":"The truck is not present, but a person stands by the entrance.","expected":[{"object_type":"person","color":null,"activity":"remaining"}]},
+    {"frame_id":"E07","description":"No people are visible, but a white car is parked in the lot.","expected":[{"object_type":"car","color":"white","activity":"parked"}]},
+    {"frame_id":"E08","description":"A pedestrian is waiting beside the entrance.","expected":[{"object_type":"person","color":null,"activity":"remaining"}]},
+    {"frame_id":"E09","description":"Someone is lingering outside the gate.","expected":[{"object_type":"person","color":null,"activity":"remaining"}]},
+    {"frame_id":"E10","description":"A delivery lorry drives into the property.","expected":[{"object_type":"truck","color":null,"activity":"entering"}]},
+    {"frame_id":"E11","description":"An automobile is leaving the parking lot.","expected":[{"object_type":"car","color":null,"activity":"leaving"}]},
+    {"frame_id":"E12","description":"A blue truck is parked while a person enters the gate.","expected":[{"object_type":"truck","color":"blue","activity":"parked"},{"object_type":"person","color":null,"activity":"entering"}]},
+    {"frame_id":"E13","description":"A car leaves the lot while a person remains by the gate.","expected":[{"object_type":"car","color":null,"activity":"leaving"},{"object_type":"person","color":null,"activity":"remaining"}]},
+    {"frame_id":"E14","description":"The loading bay and yard are empty.","expected":[]},
+    {"frame_id":"E15","description":"A billboard shows a picture of a blue truck; the actual yard is empty.","expected":[]},
+    {"frame_id":"E16","description":"A shadow resembles a person, but no person is actually present.","expected":[]},
+    {"frame_id":"E17","description":"A blue car and a red car are parked in the lot.","expected":[{"object_type":"car","color":null,"activity":"parked"}]},
+    {"frame_id":"E18","description":"A person exits the restricted storage area.","expected":[{"object_type":"person","color":null,"activity":"leaving"}]},
+    {"frame_id":"E19","description":"A person is waiting next to a parked truck.","expected":[{"object_type":"person","color":null,"activity":"remaining"},{"object_type":"truck","color":null,"activity":"parked"}]},
+    {"frame_id":"E20","description":"A red pickup enters through the gate.","expected":[{"object_type":"truck","color":"red","activity":"entering"}]}
+  ]
+}

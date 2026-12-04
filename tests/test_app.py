@@ -39,6 +39,8 @@ class DashboardTests(unittest.TestCase):
             self.addCleanup(item.stop)
         self.app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
         self.check()
+        self.select("Object analysis", "Text rules")
+        self.select("Playback", "Complete patrol")
 
     def check(self):
         self.assertEqual(len(self.app.exception), 0, str(self.app.exception))
@@ -100,6 +102,53 @@ class DashboardTests(unittest.TestCase):
         with patch("ai_client.AIClient.generate", side_effect=AIUnavailable("Both AI providers are unavailable.")):
             self.click("Generate AI summary")
         self.assertTrue(any("Both AI providers" in e.value for e in self.app.error))
+
+    def test_manual_replay_receives_only_one_frame_and_restarts(self):
+        self.select("Playback", "Frame by frame")
+        self.click("Process next frame")
+        self.assertEqual(self.metric("Processed frames"), "1")
+        self.assertEqual(self.metric("Frames saved for this patrol"), "1")
+        self.assertEqual(self.metric("Security / safety alerts"), "0")
+        for _ in range(4):
+            self.click("Process next frame")
+        self.assertEqual(self.metric("Frames saved for this patrol"), "5")
+        self.assertEqual(self.metric("Security / safety alerts"), "1")
+        self.click("Process next frame")
+        self.assertEqual(self.metric("Security / safety alerts"), "2")
+        self.assertTrue(next(b for b in self.app.button if b.label == "Process next frame").disabled)
+        self.click("Restart replay")
+        self.assertEqual(self.metric("Frames saved for this patrol"), "0")
+
+    def test_evaluation_reference_is_available_without_api_request(self):
+        self.assertEqual(self.calls, [])
+        self.assertTrue(any(t.label == "Evaluation" for t in self.app.tabs))
+        tables = self.app.tabs[4].dataframe
+        self.assertEqual(len(tables), 1)
+        self.assertEqual(len(tables[0].value), 2)
+
+    def test_ai_replay_uses_structured_extraction(self):
+        captured = []
+        def extract(client, system, prompt, schema, validator):
+            frames = json.loads(prompt)["frames"]
+            captured.extend(f["frame_id"] for f in frames)
+            return {**validator(json.dumps({"frames": [{"frame_id": f["frame_id"], "objects": [{"object_type": "truck", "color": "blue", "activity": "entering"}]} for f in frames]})),
+                    "provider": "Gemini", "model": "test", "fallback_used": False}
+        self.select("Object analysis", "AI extraction")
+        self.select("Playback", "Frame by frame")
+        with patch("ai_client.AIClient.generate_structured", new=extract):
+            self.click("Process next frame")
+        self.assertEqual(captured, ["F001"])
+        self.assertEqual(self.metric("Frames saved for this patrol"), "1")
+        self.assertEqual(self.app.tabs[1].dataframe[0].value.iloc[0]["Extraction"], "ai-extraction-v1/Gemini")
+
+    def test_ai_outage_does_not_advance_replay(self):
+        self.select("Object analysis", "AI extraction")
+        self.select("Playback", "Frame by frame")
+        with patch("ai_client.AIClient.generate_structured", side_effect=AIUnavailable("Providers unavailable")):
+            self.click("Process next frame")
+        self.assertEqual(self.app.session_state.replay_count, 0)
+        self.assertEqual(self.metric("Frames saved for this patrol"), "0")
+        self.assertTrue(any("Providers unavailable" in e.value for e in self.app.error))
 
 
 if __name__ == "__main__":

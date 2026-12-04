@@ -6,10 +6,10 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ["app.py", "analysis.py", "storage.py", "ai_client.py", "assistant.py",
+FILES = ["app.py", "analysis.py", "storage.py", "ai_client.py", "assistant.py", "extraction.py", "replay.py", "evaluation.py",
          "requirements.txt", "run.ps1", "README.md", ".gitignore",
          ".streamlit/config.toml", ".streamlit/secrets.example.toml",
-         ".github/workflows/checks.yml", "tools/package_release.py",
+         ".github/workflows/checks.yml", "tools/package_release.py", "tools/run_evaluation.py", "data/evaluation_cases.json", "data/evaluation_report.json",
          "data/sample_patrol.json", "data/normal_patrol.json", "data/battery_patrol.json"]
 
 

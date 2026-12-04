@@ -112,10 +112,10 @@ def search_frames(patrol_id, keyword="", location=None, start=None, end=None, db
         return [dict(row) for row in db.execute(sql, params).fetchall()]
 
 
-def process_patrol(patrol, db_path=DB_PATH):
+def process_patrol(patrol, db_path=DB_PATH, extractor=None):
     """Analyse then atomically replace this demo patrol's saved snapshot/results."""
     from analysis import analyse_patrol
-    result = analyse_patrol(patrol)
+    result = analyse_patrol(patrol, extractor=extractor) if extractor is not None else analyse_patrol(patrol)
     pid = patrol["patrol_id"]
     rows = [(pid, f["frame_id"], f["timestamp"], datetime.fromisoformat(f["timestamp"]).timestamp(),
              f["location"], f["description"], json.dumps(f, ensure_ascii=False)) for f in patrol["frames"]]
