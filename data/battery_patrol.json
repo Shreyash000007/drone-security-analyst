@@ -1,0 +1,10 @@
+{
+  "patrol_id": "warehouse-battery-demo-v1",
+  "name": "Drone safety · low battery",
+  "timezone": "Asia/Calcutta",
+  "frames": [
+    {"frame_id": "B001", "timestamp": "2026-12-04T16:00:00+05:30", "location": "parking_area", "description": "The loading bay is empty.", "telemetry": {"latitude": 18.5604, "longitude": 73.7804, "altitude_m": 15, "battery_pct": 21}},
+    {"frame_id": "B002", "timestamp": "2026-12-04T16:01:00+05:30", "location": "parking_area", "description": "The loading bay is empty.", "telemetry": {"latitude": 18.5604, "longitude": 73.7804, "altitude_m": 15, "battery_pct": 19}},
+    {"frame_id": "B003", "timestamp": "2026-12-04T16:02:00+05:30", "location": "parking_area", "description": "The loading bay is empty.", "telemetry": {"latitude": 18.5604, "longitude": 73.7804, "altitude_m": 15, "battery_pct": 18}}
+  ]
+}

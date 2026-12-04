@@ -1,0 +1,13 @@
+{
+  "patrol_id": "warehouse-night-demo-v1",
+  "name": "Warehouse patrol · nighttime gate activity",
+  "timezone": "Asia/Calcutta",
+  "frames": [
+    {"frame_id": "F001", "timestamp": "2026-12-04T23:57:00+05:30", "location": "main_gate", "description": "A blue truck enters the warehouse through the main gate.", "telemetry": {"latitude": 18.5601, "longitude": 73.7801, "altitude_m": 15, "battery_pct": 84}},
+    {"frame_id": "F002", "timestamp": "2026-12-04T23:58:00+05:30", "location": "parking_area", "description": "The blue truck is parked in the designated loading bay.", "telemetry": {"latitude": 18.5604, "longitude": 73.7804, "altitude_m": 15, "battery_pct": 82}},
+    {"frame_id": "F003", "timestamp": "2026-12-04T23:59:00+05:30", "location": "main_gate", "description": "A person wearing a red jacket is standing outside the main gate.", "simulation_actor_id": "person_01", "telemetry": {"latitude": 18.5601, "longitude": 73.7801, "altitude_m": 15, "battery_pct": 80}},
+    {"frame_id": "F004", "timestamp": "2026-12-05T00:00:00+05:30", "location": "main_gate", "description": "The same person wearing a red jacket remains outside the main gate.", "simulation_actor_id": "person_01", "telemetry": {"latitude": 18.5601, "longitude": 73.7801, "altitude_m": 15, "battery_pct": 78}},
+    {"frame_id": "F005", "timestamp": "2026-12-05T00:02:00+05:30", "location": "main_gate", "description": "The same person wearing a red jacket is still outside the main gate, three minutes after first being observed.", "simulation_actor_id": "person_01", "telemetry": {"latitude": 18.5601, "longitude": 73.7801, "altitude_m": 15, "battery_pct": 76}},
+    {"frame_id": "F006", "timestamp": "2026-12-05T00:03:00+05:30", "location": "restricted_zone", "description": "A person has entered the fenced restricted storage area.", "simulation_actor_id": "person_02", "telemetry": {"latitude": 18.5607, "longitude": 73.7806, "altitude_m": 18, "battery_pct": 74}}
+  ]
+}

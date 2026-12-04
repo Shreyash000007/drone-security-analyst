@@ -1,0 +1,9 @@
+{
+  "patrol_id": "warehouse-day-demo-v1",
+  "name": "Normal daytime delivery · no alerts",
+  "timezone": "Asia/Calcutta",
+  "frames": [
+    {"frame_id": "D001", "timestamp": "2026-12-04T12:00:00+05:30", "location": "main_gate", "description": "A blue truck enters through the main gate.", "telemetry": {"latitude": 18.5601, "longitude": 73.7801, "altitude_m": 15, "battery_pct": 84}},
+    {"frame_id": "D002", "timestamp": "2026-12-04T12:01:00+05:30", "location": "parking_area", "description": "The blue truck is parked in the loading bay.", "telemetry": {"latitude": 18.5604, "longitude": 73.7804, "altitude_m": 15, "battery_pct": 82}}
+  ]
+}
