@@ -233,7 +233,7 @@ def main():
     initialize()
     with st.sidebar:
         st.title("Patrol console")
-        st.caption("FLYTBASE HIRING ASSIGNMENT · PROTOTYPE")
+        st.caption("WAREHOUSE PATROL DEMO")
         filename = st.selectbox("Demo scenario", ["sample_patrol.json", "normal_patrol.json", "battery_patrol.json"], format_func=lambda name: load_patrol(name)["name"])
         extraction_mode = st.selectbox("Object analysis", ["AI extraction", "Text rules"])
         playback = st.selectbox("Playback", ["Frame by frame", "Complete patrol"])
@@ -304,8 +304,8 @@ def main():
     with st.expander("Analysis method and configured rules"):
         st.write("AI extraction reads descriptions with Gemini/Groq and validates object type, colour and activity before applying the security rules. Text rules are the original keyword baseline. Both operate on simulated text, not actual images.")
         st.write("• Gate loitering: the same simulated person observed for more than 2 minutes during 22:00–06:00 IST, with gaps no larger than 2 minutes.\n• Restricted zone: a person described inside the restricted zone.\n• Battery: below 20%, once per low-battery episode.")
-        st.caption("Actor IDs come from the simulation. Without an actor ID, the app does not assume two person observations are the same individual. Sparse observations do not prove continuous presence. Negated descriptions are left unclassified; this baseline does not understand arbitrary prose.")
-    preview, events_tab, history, ai_tab, evaluation_tab, roadmap = st.tabs(["Patrol preview", "Events & alerts", "Saved history & search", "AI assistant", "Evaluation", "What we are building"])
+        st.caption("Actor IDs come from the simulation. Without an actor ID, the app does not assume two person observations are the same individual. Sparse observations do not prove continuous presence. The Text rules baseline skips descriptions containing negation; AI extraction handles negation for each object separately.")
+    preview, events_tab, history, ai_tab, evaluation_tab, roadmap = st.tabs(["Patrol preview", "Events & alerts", "Saved history & search", "AI assistant", "Evaluation", "How it works"])
     with preview:
         previous, advance, reset, _ = st.columns([1, 1, 1, 4])
         if previous.button("Previous frame", disabled=st.session_state.frame_index == 0, use_container_width=True):
@@ -331,7 +331,7 @@ def main():
             st.subheader("Current observation")
             st.caption(f"{stamp.strftime('%d %b %Y')} · {frame['location'].replace('_', ' ').title()}")
             st.info(frame["description"])
-            st.caption("This text stands in for a video frame, as permitted by the assignment.")
+            st.caption("Each description represents one simulated video frame.")
             st.subheader("Patrol timeline")
             st.dataframe([
                 {"Frame": f["frame_id"], "Time (IST)": datetime.fromisoformat(f["timestamp"]).strftime("%d %b %H:%M:%S"),
@@ -354,8 +354,8 @@ def main():
         st.subheader("From observation to evidence")
         st.code("Drone input → analysis → frame index → context and rules → alerts and search", language=None)
         st.write("Replay receives frames one at a time, extracts objects using AI or the text baseline, applies context rules and saves evidence. The assistant answers only from the received history. Evaluation compares both extractors on a bundled labelled text dataset.")
-        st.write("For the finished submission: a working deployed app, a short report, and a 5–8 minute walkthrough in your own voice.")
-        st.caption("This is an independent hiring-assignment prototype, not an official FlytBase product.")
+        st.write("Use Process next frame to advance the replay. Use Saved history & search to find received observations by object, location or time. Open an alert to inspect the frames behind it.")
+        st.caption("Demonstration with simulated inputs. No live drone connection or automatic intervention.")
 
 
 if __name__ == "__main__":

@@ -161,11 +161,12 @@ The allowlist excludes real keys, databases, caches and the assignment PDF.
 
 ## Development and submission
 
-Codex generated the scaffold, sample scenarios, storage, rule engine, AI clients,
-replay, evaluation, interface, tests and release tooling. The user directed the
-work through review milestones and requested Gemini/Groq integration, automatic
-saving, replay and a measured extraction comparison. Known fixes include resetting
-a track when an actor moves away and preserving tabs across processing actions.
+The project was built with Codex through review milestones: input preview,
+storage and search, alert rules, AI integration, deployment, and documentation.
+Later changes added automatic saving, sequential replay and a measured extraction
+comparison. Codex produced the implementation and tests under the candidate's
+direction. Fixes included resetting a track when an actor moves away and keeping
+the selected tab stable after processing.
 
 A report and recording guide are prepared separately. The report must be shared
 as a viewable Drive link. The user will record the required 5-8 minute walkthrough
