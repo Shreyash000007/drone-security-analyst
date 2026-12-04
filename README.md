@@ -4,8 +4,13 @@ Independent prototype for the FlytBase Agentic AI Engineer assignment.
 
 ## Current milestone: step 5 (release checks and deployment)
 
-The local prototype is implemented. Public deployment must be verified before
-calling Step 5 complete. No public URL is recorded in this source snapshot.
+Live app: https://drone-security-analyst-shreyash.streamlit.app/
+
+The release is deployed on Streamlit Community Cloud with Python 3.13. Gemini
+and Groq keys are configured only in the host's Secrets settings. The public
+repository excludes the real secrets file and the local database. Local and
+GitHub Actions checks passed. Live patrol processing and a Gemini summary have
+been verified; final browser smoke checks are part of the Step 5 handoff.
 
 ## Deploy on Streamlit Community Cloud
 

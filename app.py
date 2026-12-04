@@ -206,12 +206,15 @@ def main():
     st.title("Drone Security Analyst")
     st.write("Review a drone patrol, understand activity, and investigate events.")
     st.info("Simulated patrol analysis, security alerts, searchable history, and AI answers with source-frame evidence.")
-    if st.button("Run patrol", type="primary"):
+    run_requested = st.button("Run patrol", type="primary")
+    # Reserve one slot on every rerun so the tabs keep a stable element path.
+    run_notice = st.empty()
+    if run_requested:
         try:
             result = process_patrol(patrol)
-            st.success(f"Patrol complete: {result['frame_count']} frames processed and saved automatically, {len(result['events'])} object observations, {len(result['alerts'])} alerts. {result['new_frames']} new frame IDs.")
+            run_notice.success(f"Patrol complete: {result['frame_count']} frames processed and saved automatically, {len(result['events'])} object observations, {len(result['alerts'])} alerts. {result['new_frames']} new frame IDs.")
         except (ValueError, KeyError) as error:
-            st.error(f"Could not process patrol: {error}")
+            run_notice.error(f"Could not process patrol: {error}")
     st.caption("Run patrol processes the complete selected scenario in timestamp order. Preview controls only browse the input; they do not run analysis.")
     with st.expander("Analysis method and configured rules"):
         st.write("Text-rule baseline: extracts person, truck, and car mentions, selected vehicle colours, and simple activities from supplied descriptions. This is not image recognition or a runtime AI model.")
